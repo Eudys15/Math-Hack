@@ -32,6 +32,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MorpheMathHacker"
+include(":patches") // <--- IMPORTANTE: Incluye el nuevo subproyecto
 
 plugins {
     id("app.morphe.patches") version "1.3.4"
