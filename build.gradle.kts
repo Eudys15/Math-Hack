@@ -6,7 +6,7 @@ group = "app.morphe.patches"
 version = "1.0.0"
 
 dependencies {
-    compileOnly("app.revanced:revanced-patcher:22.0.1")
+    compileOnly("app.morphe:morphe-patcher:1.3.3")
     compileOnly("com.android.tools.smali:smali:3.0.5")
 }
 

@@ -13,7 +13,7 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/revanced/revanced-patcher")
+            url = uri("https://maven.pkg.github.com/MorpheApp/registry")
             credentials {
                 username = System.getenv("GITHUB_ACTOR")
                 password = System.getenv("PAT_TOKEN")
