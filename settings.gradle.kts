@@ -6,8 +6,8 @@ pluginManagement {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/MorpheApp/registry")
             credentials {
-                username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
-                password = System.getenv("PAT_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("PAT_TOKEN")
             }
         }
         maven { url = uri("https://jitpack.io") }
@@ -23,8 +23,8 @@ dependencyResolutionManagement {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/MorpheApp/registry")
             credentials {
-                username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
-                password = System.getenv("PAT_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("PAT_TOKEN")
             }
         }
         maven { url = uri("https://jitpack.io") }
@@ -33,7 +33,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "MorpheMathHacker"
 
-// El plugin se aplica AQUÍ, en el script de settings
+// El plugin se aplica aquí
 plugins {
     id("app.morphe.patches") version "1.3.4"
 }
