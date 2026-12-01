@@ -4,8 +4,8 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.resource.ResourceGroup // Import necesario para copyResources
-import app.morphe.util.copyResources // Import correcto
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
 
 val mathHackerResourcesPatch = resourcePatch(
@@ -13,8 +13,7 @@ val mathHackerResourcesPatch = resourcePatch(
     description = "Copia el HTML y la imagen del popup."
 ) {
     execute {
-        // Uso correcto: sourceResourceDirectory + ResourceGroup
-        copyResources("assets", ResourceGroup("assets", listOf("popup.html")))
+        copyResources("assets", ResourceGroup("assets", "popup.html"))
     }
 }
 
