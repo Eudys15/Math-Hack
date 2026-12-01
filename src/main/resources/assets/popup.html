@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin: 0; padding: 0; background-color: #050914; background-image: linear-gradient(rgba(57, 255, 20, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(57, 255, 20, 0.1) 1px, transparent 1px); background-size: 20px 20px; font-family: 'Courier New', monospace; color: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .container { text-align: center; padding: 20px; background: rgba(0, 0, 0, 0.8); border: 2px solid #39ff14; border-radius: 10px; box-shadow: 0 0 20px #39ff14, inset 0 0 20px #39ff14; max-width: 90%; }
+        .title { font-family: 'Impact', sans-serif; font-size: 3.5em; color: #39ff14; text-transform: uppercase; margin: 0; text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; transform: skew(-5deg); }
+        .subtitle { font-size: 1.3em; color: #00ffff; margin: 10px 0; text-shadow: 0 0 8px #00ffff; font-weight: bold; }
+        .formula { font-family: 'Brush Script MT', cursive, sans-serif; font-size: 3em; color: #39ff14; margin: 15px 0; text-shadow: 0 0 10px #39ff14; }
+        .buttons { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        button { padding: 12px; font-size: 1.1em; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        .btn-dont-show-again { background-color: #39ff14; color: #000; box-shadow: 0 0 10px #39ff14; }
+        .btn-dont-show { background-color: transparent; color: #00ffff; border: 2px solid #00ffff; box-shadow: 0 0 10px #00ffff; }
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+    <div class="container" id="popup">
+        <h1 class="title">MATH HACKER</h1>
+        <div class="subtitle">Más Mods vienen en camino</div>
+        <div class="formula">T=2ⁿ/R</div>
+        <div class="buttons">
+            <button class="btn-dont-show-again" onclick="noVolverAMostrar()">No volver a mostrar</button>
+            <button class="btn-dont-show" onclick="noMostrarAhora()">No mostrar</button>
+        </div>
+    </div>
+    <script>
+        window.onload = function() {
+            if (localStorage.getItem("ocultarMathHacker") === "true") {
+                document.getElementById("popup").style.display = "none";
+            }
+        };
+        function noVolverAMostrar() {
+            localStorage.setItem("ocultarMathHacker", "true");
+            document.getElementById("popup").style.display = "none";
+        }
+        function noMostrarAhora() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+</body>
+</html>
