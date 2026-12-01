@@ -2,18 +2,21 @@ package app.morphe.patches.mathhacker
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.ResourceGroup
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import com.android.tools.smali.dexlib2.AccessFlags
 
-// Usamos rawResourcePatch para copiar archivos sin procesar (assets)
-val mathHackerResourcesPatch = rawResourcePatch(
+// Usamos resourcePatch normal y copiamos los archivos explícitamente.
+// Esto evita los problemas de API de rawResourcePatch.
+val mathHackerResourcesPatch = resourcePatch(
     name = "Math Hacker Resources",
     description = "Copia el HTML y la imagen del popup a los assets."
 ) {
     execute {
-        // Copia todo el contenido de 'assets' a la carpeta 'assets' del APK
-        get("assets").copyRecursivelyTo(outputDirectory.resolve("assets"))
+        // copyResources copia los archivos desde la carpeta 'assets' del proyecto
+        // a la carpeta 'assets' del APK.
+        copyResources("assets", ResourceGroup("assets", "popup.html", "popup_image.png"))
     }
 }
 
@@ -47,9 +50,9 @@ val mathematicalHackerPatch = bytecodePatch(
 
         var injected = false
 
-        // Método 1: Intentar con Application usando matchOrNull
+        // Método 1: Intentar con Application. matchOrNull() se llama SIN argumentos.
         try {
-            val match = applicationFingerprint.matchOrNull(this)
+            val match = applicationFingerprint.matchOrNull()
             if (match != null) {
                 match.method.addInstructions(
                     0,
@@ -63,10 +66,10 @@ val mathematicalHackerPatch = bytecodePatch(
             // Se ignora y se intenta el siguiente método
         }
 
-        // Método 2: Si el anterior falló, intentar con MainActivity
+        // Método 2: Si el anterior falló, intentar con MainActivity.
         if (!injected) {
             try {
-                val match = mainActivityFingerprint.matchOrNull(this)
+                val match = mainActivityFingerprint.matchOrNull()
                 if (match != null) {
                     match.method.addInstructions(
                         0,
