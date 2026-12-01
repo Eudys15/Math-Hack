@@ -1,23 +1,34 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        mavenCentral()
+        google()
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/MorpheApp/registry")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
+                password = System.getenv("PAT_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
+            }
+        }
+        maven { url = uri("https://jitpack.io") }
     }
 }
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
-        maven("https://jitpack.io")
         maven {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/MorpheApp/registry")
             credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("PAT_TOKEN")
+                username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
+                password = System.getenv("PAT_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
             }
         }
+        maven { url = uri("https://jitpack.io") }
     }
 }
+
 rootProject.name = "MorpheMathHacker"

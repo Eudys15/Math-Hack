@@ -2,14 +2,14 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm") version "2.4.0"
-    id("app.morphe.patches") version "1.14.0" // Plugin oficial de Morphe
+    id("app.morphe.patches") version "1.3.4" // Versión correcta del plugin
 }
 
 group = "app.morphe.patches"
 version = "1.0.0"
 
 dependencies {
-    compileOnly("app.morphe:morphe-patcher:1.14.0")
+    compileOnly("app.morphe:morphe-patcher:1.14.1") // Versión del patcher (opcional, el plugin suele gestionarla)
     compileOnly("com.android.tools.smali:smali:3.0.5")
 }
 
