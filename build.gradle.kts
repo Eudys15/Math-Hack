@@ -5,11 +5,8 @@ plugins {
 group = "app.morphe.patches"
 version = "1.0.0"
 
-// EL BLOQUE REPOSITORIES HA SIDO ELIMINADO
-
 dependencies {
-    // Revisa que estas líneas estén completas en tu archivo:
-    compileOnly("com.github.revanced:revanced-patcher:19.0.0") // o la versión que uses
+    compileOnly("app.revanced:revanced-patcher:22.0.1")
     compileOnly("com.android.tools.smali:smali:3.0.5")
 }
 
