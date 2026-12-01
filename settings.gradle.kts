@@ -32,3 +32,8 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MorpheMathHacker"
+
+// El plugin se aplica AQUÍ, en el script de settings
+plugins {
+    id("app.morphe.patches") version "1.3.4"
+}
