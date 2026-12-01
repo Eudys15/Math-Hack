@@ -1,6 +1,5 @@
-plugins {
-    id("com.android.library") // Sin versión, Morphe la inyecta automáticamente
-    kotlin("android")         // Sin versión, Morphe la inyecta automáticamente
+extension {
+    name = "extensions/extension.mpe"
 }
 
 android {
@@ -9,7 +8,6 @@ android {
 
     defaultConfig {
         minSdk = 21
-        targetSdk = 34
     }
 
     compileOptions {
