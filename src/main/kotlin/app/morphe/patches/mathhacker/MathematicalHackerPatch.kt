@@ -1,18 +1,23 @@
 package app.morphe.patches.mathhacker
+
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.copyResources
+import app.morphe.patcher.resource.ResourceGroup // Import necesario para copyResources
+import app.morphe.util.copyResources // Import correcto
 import com.android.tools.smali.dexlib2.AccessFlags
+
 val mathHackerResourcesPatch = resourcePatch(
     name = "Math Hacker Resources",
     description = "Copia el HTML y la imagen del popup."
 ) {
     execute {
-        copyResources("assets", "assets")
+        // Uso correcto: sourceResourceDirectory + ResourceGroup
+        copyResources("assets", ResourceGroup("assets", listOf("popup.html")))
     }
 }
+
 val mathematicalHackerPatch = bytecodePatch(
     name = "Math Hacker Popup Universal",
     description = "Inyecta un popup con múltiples métodos de búsqueda."

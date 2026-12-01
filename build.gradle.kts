@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("jvm") version "2.4.0" // Versión compatible con morphe-patcher 1.11.0
+    kotlin("jvm") version "2.4.0"
 }
 
 group = "app.morphe.patches"
@@ -15,6 +15,6 @@ dependencies {
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
-        freeCompilerArgs.add("-Xcontext-receivers") // Bandera requerida por morphe-patcher
+        freeCompilerArgs.add("-Xexplicit-context-arguments") // Bandera actualizada para Kotlin 2.4.0
     }
 }
