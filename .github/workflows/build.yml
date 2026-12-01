@@ -2,15 +2,16 @@ name: Build Morphe Patch
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -22,9 +23,12 @@ jobs:
 
       - name: Build with Gradle
         run: gradle build
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Si falla, cámbialo por secrets.PAT_TOKEN
 
-      - name: Upload Patch Artifact
+      - name: Upload Patch
         uses: actions/upload-artifact@v4
         with:
-          name: Morphe-Patch
+          name: Morphe-Math-Hacker-Patch
           path: build/libs/*.mpe
