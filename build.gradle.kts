@@ -1,3 +1,1 @@
-plugins {
-    kotlin("jvm") version "2.4.0" apply false
-}
+// La raíz no necesita declarar Kotlin, el plugin app.morphe.patches lo gestiona automáticamente.

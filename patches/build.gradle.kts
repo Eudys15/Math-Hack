@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("jvm")
+    kotlin("jvm") // Sin versión, usa la que inyecta app.morphe.patches
 }
 
 group = "app.morphe.patches"
