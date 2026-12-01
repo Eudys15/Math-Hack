@@ -22,11 +22,18 @@ jobs:
           gradle wrapper --gradle-version 8.5
           ./gradlew assembleRelease
           cd ..
+        env:
+          GRADLE_OPTS: >-
+            -Dorg.gradle.internal.repository.max.retries=6
+            -Dorg.gradle.internal.repository.initial.backoff=5000
       - name: Build Patch
         run: gradle build
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GRADLE_OPTS: >-
+            -Dorg.gradle.internal.repository.max.retries=6
+            -Dorg.gradle.internal.repository.initial.backoff=5000
       - name: Upload Patch
         uses: actions/upload-artifact@v4
         with:
