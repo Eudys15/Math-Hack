@@ -26,8 +26,8 @@ jobs:
           GRADLE_OPTS: >-
             -Dorg.gradle.internal.repository.max.retries=6
             -Dorg.gradle.internal.repository.initial.backoff=5000
-      - name: Build Patch
-        run: gradle build
+      - name: Build Patch Bundle (.mpp)
+        run: gradle buildMpp
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
@@ -38,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Morphe-Math-Hacker-Patch
-          path: build/libs/*.mpe
+          path: build/libs/*.mpp
