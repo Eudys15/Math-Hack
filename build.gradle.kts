@@ -5,13 +5,11 @@ plugins {
 group = "app.morphe.patches"
 version = "1.0.0"
 
-repositories {
-    mavenCentral()
-    maven("https://jitpack.io")
-}
+// EL BLOQUE REPOSITORIES HA SIDO ELIMINADO
 
 dependencies {
-    compileOnly("com.github.revanced:revanced-patcher:19.2.0")
+    // Revisa que estas líneas estén completas en tu archivo:
+    compileOnly("com.github.revanced:revanced-patcher:19.0.0") // o la versión que uses
     compileOnly("com.android.tools.smali:smali:3.0.5")
 }
 
