@@ -12,6 +12,15 @@ pluginManagement {
         }
         maven { url = uri("https://jitpack.io") }
     }
+    plugins {
+        id("app.morphe.patches") version "1.3.4"
+    }
+    settings {
+        extensions {
+            defaultNamespace = "app.morphe.extension"
+            proguardFiles(rootProject.projectDir.resolve("extensions/proguard-rules.pro").toString())
+        }
+    }
 }
 
 dependencyResolutionManagement {
@@ -33,17 +42,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "MorpheMathHacker"
 include(":patches")
-include(":extensions")
-
-plugins {
-    id("app.morphe.patches") version "1.3.4"
-}
-
-// Configuración oficial para el submódulo de extensiones
-settings {
-    extensions {
-        defaultNamespace = "app.morphe.extension"
-        // Ruta a las reglas de ProGuard. El plugin de Morphe las necesita para empaquetar el .mpe correctamente.
-        proguardFiles(rootProject.projectDir.resolve("extensions/proguard-rules.pro").toString())
-    }
-}
+include(":extensions:extension") // <-- Ruta actualizada
