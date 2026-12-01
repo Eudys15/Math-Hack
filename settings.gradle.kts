@@ -12,15 +12,6 @@ pluginManagement {
         }
         maven { url = uri("https://jitpack.io") }
     }
-    plugins {
-        id("app.morphe.patches") version "1.3.4"
-    }
-    settings {
-        extensions {
-            defaultNamespace = "app.morphe.extension"
-            proguardFiles(rootProject.projectDir.resolve("extensions/proguard-rules.pro").toString())
-        }
-    }
 }
 
 dependencyResolutionManagement {
@@ -40,6 +31,17 @@ dependencyResolutionManagement {
     }
 }
 
+plugins {
+    id("app.morphe.patches") version "1.3.4"
+}
+
+settings {
+    extensions {
+        defaultNamespace = "app.morphe.extension"
+        proguardFiles(rootProject.projectDir.resolve("extensions/proguard-rules.pro").toString())
+    }
+}
+
 rootProject.name = "MorpheMathHacker"
 include(":patches")
-include(":extensions:extension") // <-- Ruta actualizada
+include(":extensions:extension")
