@@ -33,8 +33,17 @@ dependencyResolutionManagement {
 
 rootProject.name = "MorpheMathHacker"
 include(":patches")
-include(":extensions") // <-- ESTA LÍNEA ES LA QUE FALTABA
+include(":extensions")
 
 plugins {
     id("app.morphe.patches") version "1.3.4"
+}
+
+// Configuración oficial para el submódulo de extensiones
+settings {
+    extensions {
+        defaultNamespace = "app.morphe.extension"
+        // Ruta a las reglas de ProGuard. El plugin de Morphe las necesita para empaquetar el .mpe correctamente.
+        proguardFiles(rootProject.projectDir.resolve("extensions/proguard-rules.pro").toString())
+    }
 }
